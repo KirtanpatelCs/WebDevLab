@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P13 — Flexbox and Grid Together</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-layout">
+    <header class="topbar">
+      <a class="brand" href="#">Kirtan</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <aside class="sidebar">
+      <h2>Which one to use?</h2>
+      <ul>
+        <li><strong>Grid:</strong> page layout in rows and columns</li>
+        <li><strong>Flexbox:</strong> items in one line or one column</li>
+      </ul>
+    </aside>
+
+    <main class="main-content" id="projects">
+      <h1>Flexbox and Grid together</h1>
+      <p class="subtitle">
+        The outer page is a CSS Grid with header, sidebar, content and footer. Inside it, the navbar and the cards use Flexbox.
+      </p>
+
+      <section class="cards-row" aria-label="Layout comparison cards">
+        <article class="info-card">
+          <h2>Grid</h2>
+          <p>Two-dimensional. Best for the page structure.</p>
+        </article>
+
+        <article class="info-card">
+          <h2>Flexbox</h2>
+          <p>One-dimensional. Best for navbars and rows of items.</p>
+        </article>
+
+        <article class="info-card">
+          <h2>Both</h2>
+          <p>Use Grid outside and Flexbox inside.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <p>&copy; 2026 Kirtan — Web Development Lab (P13)</p>
+    </footer>
+  </div>
+</body>
+</html>

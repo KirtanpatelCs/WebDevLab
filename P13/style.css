@@ -1,0 +1,152 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+/* Outer CSS Grid: top header spanning full width, sidebar + main below, footer at bottom */
+.page-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+}
+
+/* Top bar uses Flexbox to space brand and navigation links */
+.topbar {
+  grid-area: header;
+  background-color: #18181b;
+  color: #ffffff;
+  padding: 1.1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  background-color: #1e293b;
+  color: #f8fafc;
+  padding: 2rem 1.5rem;
+}
+
+.sidebar h2 {
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+.sidebar ul {
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  color: #cbd5e1;
+}
+
+.main-content {
+  grid-area: main;
+  padding: 2.25rem 2.5rem;
+}
+
+.main-content h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #4b5563;
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+/* Cards row uses Flexbox */
+.cards-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.info-card {
+  flex: 1 1 220px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 1.35rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.info-card h2 {
+  color: #2554d7;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.info-card p {
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+.site-footer {
+  grid-area: footer;
+  background-color: #e5e7eb;
+  color: #374151;
+  padding: 0.9rem 2rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 820px) {
+  .page-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
